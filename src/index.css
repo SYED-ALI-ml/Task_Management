@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* CRM Dark Theme Design System */
+    --background: 210 13% 13%;
+    --foreground: 210 40% 98%;
+
+    --card: 210 13% 16%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 13% 16%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 165 80% 55%;
+    --primary-foreground: 210 13% 13%;
+
+    --secondary: 210 13% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 13% 18%;
+    --muted-foreground: 210 13% 65%;
+
+    --accent: 165 80% 55%;
+    --accent-foreground: 210 13% 13%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 13% 20%;
+    --input: 210 13% 18%;
+    --ring: 165 80% 55%;
+
+    --success: 165 80% 55%;
+    --success-foreground: 210 13% 13%;
+    
+    --warning: 45 93% 58%;
+    --warning-foreground: 210 13% 13%;
+    
+    --info: 217 91% 60%;
+    --info-foreground: 210 13% 13%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(165 80% 55%), hsl(165 80% 65%));
+    --gradient-card: linear-gradient(135deg, hsl(210 13% 16%), hsl(210 13% 18%));
+    
+    --shadow-card: 0 8px 32px -4px hsl(210 13% 8% / 0.3);
+    --shadow-primary: 0 0 20px hsl(165 80% 55% / 0.3);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 165 80% 55%;
+    --sidebar-foreground: 210 13% 13%;
+    --sidebar-primary: 210 13% 13%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 165 80% 65%;
+    --sidebar-accent-foreground: 210 13% 13%;
+    --sidebar-border: 165 80% 65%;
+    --sidebar-ring: 165 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .card-feature {
+    @apply relative bg-card border border-border rounded-xl p-6 shadow-card overflow-hidden;
+  }
+  
+  .card-feature::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-card opacity-80;
+  }
+  
+  .card-feature > * {
+    @apply relative z-10;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-primary text-primary-foreground shadow-primary;
+  }
+  
+  .sidebar-nav {
+    @apply space-y-2;
+  }
+  
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors;
+  }
+  
+  .sidebar-nav-item.active {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground;
+  }
+}
